@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marine Research Archive - Restricted</title>
+  <style>
+    body { background:#0a0f1c; color:#cfd8ff; font-family:"Courier New", monospace; margin:0; line-height:1.5; }
+    header { background:#050814; padding:20px; text-align:center; border-bottom:1px solid #1f2a44; }
+    h1 { margin:0; color:#7aa2ff; letter-spacing:2px; }
+    h2 { color:#9bbcff; }
+    .container { padding:20px; max-width:900px; margin:auto; }
+    .warning { color:#ff6b6b; border:1px solid #ff6b6b; padding:10px; margin-bottom:20px; text-align:center; }
+    .log { background:#050814; padding:15px; border:1px solid #1f2a44; margin-bottom:20px; }
+    .glitch { color:#9bbcff; animation:flicker 1.5s infinite; }
+    .redacted { background:#000; color:#000; padding:2px 6px; }
+    .redacted:hover { color:#ff6b6b; }
+    button { background:#111a33; color:#cfd8ff; border:1px solid #2a3a66; padding:10px; cursor:pointer; margin-bottom:15px; }
+    a { color:#7aa2ff; }
+    #ghost { text-align:center; margin-top:40px; font-size:12px; color:#0a0f1c; }
+    @keyframes flicker { 0%{opacity:1;} 50%{opacity:0.4;} 100%{opacity:1;} }
+    footer { text-align:center; font-size:12px; color:#5c6b9a; padding:20px; }
+  </style>
+</head>
+<body><header>
+  <h1>MARINE RESEARCH ARCHIVE</h1>
+  <p class="glitch">ACCESS LEVEL: RESTRICTED</p>
+</header><div class="container">
+  <div class="warning">Unauthorized access is being logged. Continued viewing implies consent.</div><button onclick="playSound()">▶ Play Recovered Signal</button>
+
+  <div class="log">
+    <h2>Discovery Summary</h2>
+    <p>Initial anomaly detected during deep-sea acoustic mapping expedition ██/██/20██. Instruments recorded repeating ultra-low frequency pulses originating from below charted trench limits.</p>
+    <p>Signal pattern did not align with known geological, biological, or artificial sources.</p>
+    <p><strong>Coordinates:</strong> <a href="https://www.google.com/maps?q=14.5995,-142.1999" target="_blank">14.5995° N, 142.1999° W</a></p>
+  </div>  <div class="log">
+    <h2>Personnel</h2>
+    <p>Lead Researcher: <span class="redacted">Dr. ████████</span></p>
+    <p>Acoustic Specialist: <span class="redacted">████ █████</span></p>
+    <p>Submersible Pilot: <span class="redacted">J. ███████</span></p>
+    <p>Observer: <span class="redacted">████ ████</span></p>
+  </div>  <div class="log">
+    <h2>Expedition Log (Condensed)</h2>
+    <p><strong>Day 3:</strong> Signal strength increases with depth. Crew reports mild headaches.</p>
+    <p><strong>Day 5:</strong> First shared dream reported. Description consistent across 4 crew members.</p>
+    <p><strong>Day 7:</strong> Equipment malfunction. Visual feed distortion noted.</p>
+    <p><strong>Day 8:</strong> Pilot reports "structure" beneath seafloor shelf. Transmission cut.</p>
+  </div>  <div class="log">
+    <h2>Psychological Effects</h2>
+    <p>Subjects exposed to signal reported:</p>
+    <ul>
+      <li>Auditory hallucinations without external source</li>
+      <li>Shared dream environments</li>
+      <li>Compulsive drawing of identical unknown symbols</li>
+      <li>Persistent sensation of being observed</li>
+    </ul>
+  </div>  <div class="log">
+    <h2>Recovered Description (Aggregated)</h2>
+    <p>"A city not built for humans. Angles wrong. Towers submerged but intact."</p>
+    <p>"Something moves beneath it. Not swimming. Waiting."</p>
+    <p>"Scale cannot be determined. Perception unreliable."</p>
+  </div>  <div class="log">
+    <h2>Final Transmission</h2>
+    <p>"We were not meant to find this."</p>
+    <p class="glitch">"It is not asleep."</p>
+    <p class="glitch">"It is aware."</p>
+  </div>  <div id="ghost">nothing</div>
+</div><footer>
+  Archive Status: Offline | Clearance Revoked
+</footer><script>
+function playSound(){
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(22,ctx.currentTime);
+  gain.gain.setValueAtTime(0.15,ctx.currentTime);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  setTimeout(()=>osc.stop(),5000);
+}
+
+setInterval(()=>{
+  const g=document.getElementById('ghost');
+  if(Math.random()<0.12){
+    g.style.color='#7aa2ff';
+    g.textContent='cthulhu';
+  } else {
+    g.style.color='#0a0f1c';
+    g.textContent='nothing';
+  }
+},300);
+</script></body>
+</html>
